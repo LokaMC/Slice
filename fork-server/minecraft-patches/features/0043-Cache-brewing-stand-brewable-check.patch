@@ -1,0 +1,58 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: cryptite <cryptite@gmail.com>
+Date: Sat, 21 Nov 2026 09:00:00 -0500
+Subject: [PATCH] Cache brewing stand brewable check
+
+A stand holding a reagent whose bottles match no recipe searched every
+brewing recipe each tick (1.8ms/tick on loka-west). Remember the answer
+until the bottles or reagent change, rechecking every 100 ticks.
+
+diff --git a/net/minecraft/world/level/block/entity/BrewingStandBlockEntity.java b/net/minecraft/world/level/block/entity/BrewingStandBlockEntity.java
+index bc59b6e738f28666f561118399c0a028ba6c95e6..6b74935f71f8a5746f3db8a2f7b475846ed5743a 100644
+--- a/net/minecraft/world/level/block/entity/BrewingStandBlockEntity.java
++++ b/net/minecraft/world/level/block/entity/BrewingStandBlockEntity.java
+@@ -256,7 +256,44 @@ public class BrewingStandBlockEntity extends BaseContainerBlockEntity implements
+         return result;
+     }
+ 
++    // Slice start - Cache the brewable check
++    private static final int BREWABLE_CACHE_TICKS = 100;
++    private final ItemStack[] brewableCacheItems = new ItemStack[4];
++    private boolean brewableCache;
++    private int brewableCacheTicks;
++
+     private static boolean isBrewable(final ServerLevel serverLevel, final BrewingStandBlockEntity entity) {
++        NonNullList<ItemStack> items = entity.getItems();
++        if (items.get(3).isEmpty()) {
++            return false;
++        }
++
++        if (--entity.brewableCacheTicks > 0 && entity.brewableCacheMatches(items)) {
++            return entity.brewableCache;
++        }
++
++        boolean brewable = isBrewableUncached(serverLevel, entity);
++        for (int slot = 0; slot < 4; slot++) {
++            entity.brewableCacheItems[slot] = items.get(slot).copy();
++        }
++        entity.brewableCache = brewable;
++        entity.brewableCacheTicks = BREWABLE_CACHE_TICKS;
++        return brewable;
++    }
++
++    private boolean brewableCacheMatches(final NonNullList<ItemStack> items) {
++        for (int slot = 0; slot < 4; slot++) {
++            ItemStack cached = this.brewableCacheItems[slot];
++            if (cached == null || !ItemStack.isSameItemSameComponents(cached, items.get(slot))) {
++                return false;
++            }
++        }
++
++        return true;
++    }
++
++    private static boolean isBrewableUncached(final ServerLevel serverLevel, final BrewingStandBlockEntity entity) {
++    // Slice end - Cache the brewable check
+         NonNullList<ItemStack> items = entity.getItems();
+         ItemStack ingredient = items.get(3);
+         if (ingredient.isEmpty()) {
