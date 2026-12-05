@@ -160,7 +160,7 @@ index bdb4f9f5052fa5c919783b9cbe744c4c55cf9cae..558a4e6f329c8d2a320c82681765de31
  
      public record DataValue<T>(int id, EntityDataSerializer<T> serializer, T value) {
 diff --git a/net/minecraft/server/level/ServerEntity.java b/net/minecraft/server/level/ServerEntity.java
-index f53f37d600129db4f1affe127ada9132614ad0b5..dd12c056d104f1380e7e0b60f309493b876468c0 100644
+index c62fdd85bcda7c273373aa6a0d509b1703e15cf0..bfc33c490c93680a7a1fffc9b560ebb39b47da09 100644
 --- a/net/minecraft/server/level/ServerEntity.java
 +++ b/net/minecraft/server/level/ServerEntity.java
 @@ -76,6 +76,7 @@ public class ServerEntity {
@@ -169,9 +169,9 @@ index f53f37d600129db4f1affe127ada9132614ad0b5..dd12c056d104f1380e7e0b60f309493b
      private @Nullable List<SynchedEntityData.DataValue<?>> trackedDataValues;
 +    private List<SynchedEntityData.DataValue<?>> trackedForeignDataValues; // Slice
      private final Set<net.minecraft.server.network.ServerPlayerConnection> trackedPlayers; // Paper
- 
-     public ServerEntity(
-@@ -99,7 +100,9 @@ public class ServerEntity {
+     // Paper start - Rework map holder tracking
+     private final Set<ServerPlayer> mapFrameViewers = new it.unimi.dsi.fastutil.objects.ReferenceOpenHashSet<>();
+@@ -103,7 +104,9 @@ public class ServerEntity {
          this.lastSentXRot = Mth.packDegrees(entity.getXRot());
          this.lastSentYHeadRot = Mth.packDegrees(entity.getYHeadRot());
          this.wasOnGround = entity.onGround();
@@ -182,7 +182,7 @@ index f53f37d600129db4f1affe127ada9132614ad0b5..dd12c056d104f1380e7e0b60f309493b
      }
  
      // Paper start - fix desync when a player is added to the tracker
-@@ -364,20 +367,31 @@ public class ServerEntity {
+@@ -421,20 +424,31 @@ public class ServerEntity {
  
          Packet<ClientGamePacketListener> packet = this.entity.getAddEntityPacket(this);
          broadcast.accept(packet);
@@ -224,7 +224,7 @@ index f53f37d600129db4f1affe127ada9132614ad0b5..dd12c056d104f1380e7e0b60f309493b
          }
  
          if (this.entity instanceof LivingEntity livingEntity) {
-@@ -417,23 +431,58 @@ public class ServerEntity {
+@@ -474,23 +488,58 @@ public class ServerEntity {
          return Mth.unpackDegrees(this.lastSentYHeadRot);
      }
  
@@ -301,7 +301,7 @@ index 890e6cab49cd6e6d4cbf58ed87c57dd8e1519636..261a7f085db030c814779b2cb9ed5e0d
      }
  
 diff --git a/net/minecraft/world/entity/LivingEntity.java b/net/minecraft/world/entity/LivingEntity.java
-index 12169fb9b4b989357bf6f88bf62db8e95a90dd90..fdcc18fe11903a73a79b3405cb629d339777c0c8 100644
+index 717b2c5dce613b584ae37e9310ca7f41b299e69f..606a7c8cd2bb2c5b58fa169b58f4f4ec3fcdf1ee 100644
 --- a/net/minecraft/world/entity/LivingEntity.java
 +++ b/net/minecraft/world/entity/LivingEntity.java
 @@ -306,6 +306,9 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
@@ -406,10 +406,10 @@ index 68bad6752bd313ca3ebde7fd4e3b2c46c5dee3ef..96f45d1e1fb09e9f794ab0bcae5ea8ef
  
      public @Nullable AttributeInstance getInstance(final Holder<Attribute> attribute) {
 diff --git a/net/minecraft/world/entity/player/Player.java b/net/minecraft/world/entity/player/Player.java
-index 0d28f5b24c3c15a51ae867adbe78f0725fa7cb1f..780761a8958954388f0f138171d5daef2991b104 100644
+index 76671886dd73c1aab94e32240a94cc72db6675a9..6e5fcc793a3fe8cece95bd750bb81fd4dbc37409 100644
 --- a/net/minecraft/world/entity/player/Player.java
 +++ b/net/minecraft/world/entity/player/Player.java
-@@ -543,7 +543,7 @@ public abstract class Player extends Avatar implements ContainerUser {
+@@ -581,7 +581,7 @@ public abstract class Player extends Avatar implements ContainerUser {
  
      public void increaseScore(final int amount) {
          int score = this.getScore();

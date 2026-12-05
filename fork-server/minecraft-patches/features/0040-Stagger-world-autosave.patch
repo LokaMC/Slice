@@ -13,10 +13,10 @@ previously rewrote level.dat for no-save worlds anyway.
 Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>
 
 diff --git a/net/minecraft/server/MinecraftServer.java b/net/minecraft/server/MinecraftServer.java
-index 8c64db9a3770594b3ba0e1bf8d1cc2481c203436..30d7f70fe3b73c125f4d99708b8db2f6904a2b1f 100644
+index 03e1da24803a95935b2ba5f3bdd0c8ba140ededc..aef95764e10e681ab3c4d4e7583ab74dde08568d 100644
 --- a/net/minecraft/server/MinecraftServer.java
 +++ b/net/minecraft/server/MinecraftServer.java
-@@ -1629,8 +1629,13 @@ public abstract class MinecraftServer extends ReentrantBlockableEventLoop<TickTa
+@@ -1631,8 +1631,13 @@ public abstract class MinecraftServer extends ReentrantBlockableEventLoop<TickTa
                  this.saveGlobalData(false);
              }
              for (final ServerLevel level : this.getAllLevels()) {
@@ -32,7 +32,7 @@ index 8c64db9a3770594b3ba0e1bf8d1cc2481c203436..30d7f70fe3b73c125f4d99708b8db2f6
              }
          } finally {
 diff --git a/net/minecraft/server/level/ServerLevel.java b/net/minecraft/server/level/ServerLevel.java
-index 53ac6158990c844ef7a7d82cd5c278af1102eb2a..f40f4f45804b4c5b04bd3a3d894aa17e428c7d01 100644
+index e8e68644d8c49b401d9c892877cf573161c61819..2b7d142d49a62bbc3395a36f7eceb4f6fb36479b 100644
 --- a/net/minecraft/server/level/ServerLevel.java
 +++ b/net/minecraft/server/level/ServerLevel.java
 @@ -241,6 +241,7 @@ public class ServerLevel extends Level implements WorldGenLevel, ServerEntityGet

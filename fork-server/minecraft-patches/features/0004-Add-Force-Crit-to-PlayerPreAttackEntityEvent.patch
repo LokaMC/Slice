@@ -5,10 +5,10 @@ Subject: [PATCH] Add Force Crit to PlayerPreAttackEntityEvent
 
 
 diff --git a/net/minecraft/world/entity/player/Player.java b/net/minecraft/world/entity/player/Player.java
-index 4068dc1cea4edca196dc0c58b4804e94dd07881e..ca524daa34267e70a457292792bbe424a317c932 100644
+index 61609199068ac89ee4fcb9890fa75c720b6c0408..76671886dd73c1aab94e32240a94cc72db6675a9 100644
 --- a/net/minecraft/world/entity/player/Player.java
 +++ b/net/minecraft/world/entity/player/Player.java
-@@ -1048,7 +1048,7 @@ public abstract class Player extends Avatar implements ContainerUser {
+@@ -1086,7 +1086,7 @@ public abstract class Player extends Avatar implements ContainerUser {
                      }
  
                      baseDamage += attackingItemStack.getItem().getAttackDamageBonus(entity, baseDamage, damageSource);

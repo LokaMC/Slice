@@ -4,11 +4,66 @@ Date: Thu, 15 Jan 2026 08:22:29 -0600
 Subject: [PATCH] Add MapEvents
 
 
+diff --git a/io/papermc/paper/world/MapDataCache.java b/io/papermc/paper/world/MapDataCache.java
+index e721bae44bc871eea9a154c8d7427fd9d6f9bccc..b6fdf267094da21957f2594a89f078f073f35f20 100644
+--- a/io/papermc/paper/world/MapDataCache.java
++++ b/io/papermc/paper/world/MapDataCache.java
+@@ -58,6 +58,11 @@ public final class MapDataCache {
+     public @Nullable MapItemSavedData get(final MapId id) {
+         while (true) {
+             final LoadedMap map = this.getOrLoad(id);
++            // Slice start - async map load: the map is still being read off the main thread
++            if (map == null) {
++                return null;
++            }
++            // Slice end - async map load
+             map.awaitInitialized();
+             if (map.markUsed()) {
+                 return map.data;
+@@ -99,7 +104,7 @@ public final class MapDataCache {
+         }
+     }
+ 
+-    private LoadedMap getOrLoad(final MapId id) {
++    private @Nullable LoadedMap getOrLoad(final MapId id) { // Slice - async map load: nullable
+         final LoadedMap existing = this.loaded.get(id.id());
+         if (existing != null) {
+             return existing;
+@@ -113,7 +118,19 @@ public final class MapDataCache {
+                 return new LoadedMap(stillReferenced);
+             }
+             readFromDisk[0] = true;
+-            final LoadedMap read = new LoadedMap(this.storage().get(MapItemSavedData.type(id)));
++            // Slice start - async map load: a storage miss only schedules the read. Record nothing until
++            // the result is in the storage cache, or the map would be remembered as missing while in use.
++            final net.minecraft.world.level.saveddata.SavedDataType<MapItemSavedData> type = MapItemSavedData.type(id);
++            MapItemSavedData readData = this.storage().get(type);
++            if (readData == null) {
++                final Optional<net.minecraft.world.level.saveddata.SavedData> cached = this.storage().cache.get(type);
++                if (cached == null) {
++                    return null;
++                }
++                readData = (MapItemSavedData) cached.orElse(null);
++            }
++            final LoadedMap read = new LoadedMap(readData);
++            // Slice end - async map load
+             if (read.data != null) {
+                 read.initialization = new Initialization(Thread.currentThread(), new Notifier(true));
+             }
+@@ -121,7 +138,7 @@ public final class MapDataCache {
+         });
+ 
+         // Called outside of the table lock, getting the map from a listener finds the loaded map
+-        if (readFromDisk[0] && map.data != null) {
++        if (map != null && readFromDisk[0] && map.data != null) { // Slice - async map load: nullable
+             try {
+                 map.data.id = id;
+                 new MapInitializeEvent(map.data.mapView).callEvent();
 diff --git a/net/minecraft/server/level/ServerLevel.java b/net/minecraft/server/level/ServerLevel.java
-index 3c1daf4ff2394053668ff02e3ad206c79c7105bd..67a004c2472353f4d3ffb10df2a5ff0c0f9f424f 100644
+index a727bc16363ed7fdb582055ed57c343bd4e50fa1..3e1bdde729118f073931d0ef57cbb4d1e1910545 100644
 --- a/net/minecraft/server/level/ServerLevel.java
 +++ b/net/minecraft/server/level/ServerLevel.java
-@@ -2608,6 +2608,14 @@ public class ServerLevel extends Level implements WorldGenLevel, ServerEntityGet
+@@ -2585,6 +2585,14 @@ public class ServerLevel extends Level implements WorldGenLevel, ServerEntityGet
      }
  
      public MapId getFreeMapId() {
@@ -24,15 +79,15 @@ index 3c1daf4ff2394053668ff02e3ad206c79c7105bd..67a004c2472353f4d3ffb10df2a5ff0c
      }
  
 diff --git a/net/minecraft/world/level/storage/SavedDataStorage.java b/net/minecraft/world/level/storage/SavedDataStorage.java
-index 58ba4023b9506ee4de919215f974d31551f08ce1..e1ecc6b4127d25447f7e8959de3382d98b4f6b5a 100644
+index 472e297b17362ff7d4ef2283fd125edccc82c518..bbc0bc67cda47706c9832cb0474216c0ee48e3ed 100644
 --- a/net/minecraft/world/level/storage/SavedDataStorage.java
 +++ b/net/minecraft/world/level/storage/SavedDataStorage.java
 @@ -41,6 +41,9 @@ import org.slf4j.Logger;
  public class SavedDataStorage implements AutoCloseable {
      private static final Logger LOGGER = LogUtils.getLogger();
-     public final Map<SavedDataType<?>, Optional<SavedData>> cache = new HashMap<>();
+     public final Map<SavedDataType<?>, Optional<SavedData>> cache = new java.util.concurrent.ConcurrentHashMap<>(); // Paper - Unload unused map data; changing a MapView can load its map, so a plugin unsafely doing that off the main thread must not corrupt the cache
 +    // Slice start - async map load
-+    private final java.util.Set<SavedDataType<?>> pendingLoads = new java.util.HashSet<>(); // Slice - Async map pending loads
++    private final java.util.Set<SavedDataType<?>> pendingLoads = java.util.concurrent.ConcurrentHashMap.newKeySet(); // Slice - Async map pending loads
 +    // Slice end
      private final DataFixer fixerUpper;
      private final HolderLookup.Provider registries;
@@ -63,7 +118,7 @@ index 58ba4023b9506ee4de919215f974d31551f08ce1..e1ecc6b4127d25447f7e8959de3382d9
          return (T)data.orElse(null);
      }
  
-@@ -101,7 +114,58 @@ public class SavedDataStorage implements AutoCloseable {
+@@ -101,7 +114,65 @@ public class SavedDataStorage implements AutoCloseable {
          return null;
      }
  
@@ -102,17 +157,24 @@ index 58ba4023b9506ee4de919215f974d31551f08ce1..e1ecc6b4127d25447f7e8959de3382d9
 +        }
 +        if (tag == null) {
 +            this.cache.put(type, Optional.empty());
-+            return;
++        } else {
++            try {
++                RegistryOps<Tag> registryOps = this.registries.createSerializationContext(NbtOps.INSTANCE);
++                Optional<T> parsed = type.codec()
++                    .parse(registryOps, tag.get("data"))
++                    .resultOrPartial(string -> LOGGER.error("Failed to parse async-loaded saved data for '{}': {}", type, string));
++                this.cache.put(type, parsed.map(d -> (SavedData) d));
++            } catch (Exception e) {
++                LOGGER.error("Error installing async-loaded saved data for {}", type.id(), e);
++                this.cache.put(type, Optional.empty());
++            }
 +        }
++        // Register the result with Paper's MapDataCache so it is tracked for unloading and
++        // MapInitializeEvent fires on the main thread, even if nothing asks for the map again.
 +        try {
-+            RegistryOps<Tag> registryOps = this.registries.createSerializationContext(NbtOps.INSTANCE);
-+            Optional<T> parsed = type.codec()
-+                .parse(registryOps, tag.get("data"))
-+                .resultOrPartial(string -> LOGGER.error("Failed to parse async-loaded saved data for '{}': {}", type, string));
-+            this.cache.put(type, parsed.map(d -> (SavedData) d));
-+        } catch (Exception e) {
-+            LOGGER.error("Error installing async-loaded saved data for {}", type.id(), e);
-+            this.cache.put(type, Optional.empty());
++            int mapId = Integer.parseInt(type.id().getPath().substring("maps/".length()));
++            net.minecraft.server.MinecraftServer.getServer().mapDataCache.get(new net.minecraft.world.level.saveddata.maps.MapId(mapId));
++        } catch (NumberFormatException ignored) {
 +        }
 +    }
 +    // Slice end

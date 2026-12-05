@@ -17,10 +17,10 @@ index 68675926ee85f738b3693a76fc29b80b80c717ed..29e02113990fdb51965e9bef98f7e738
          com.destroystokyo.paper.Metrics.PaperMetrics.startMetrics(); // Paper - start metrics
          com.destroystokyo.paper.VersionHistoryManager.INSTANCE.getClass(); // Paper - load version history now
 diff --git a/net/minecraft/server/level/ServerEntity.java b/net/minecraft/server/level/ServerEntity.java
-index dd12c056d104f1380e7e0b60f309493b876468c0..af2f873f5ae78326c16a4af9328de202edc75da4 100644
+index bfc33c490c93680a7a1fffc9b560ebb39b47da09..e4e769821b9a70ccfb4ec8b8e7f671a9a75a8fae 100644
 --- a/net/minecraft/server/level/ServerEntity.java
 +++ b/net/minecraft/server/level/ServerEntity.java
-@@ -175,10 +175,18 @@ public class ServerEntity {
+@@ -178,10 +178,18 @@ public class ServerEntity {
              } else if (this.entity instanceof AbstractMinecart minecart && minecart.getBehavior() instanceof NewMinecartBehavior newMinecartBehavior) {
                  this.handleMinecartPosRot(newMinecartBehavior, yRotn, xRotn, shouldSendRotation);
              } else {
@@ -40,7 +40,7 @@ index dd12c056d104f1380e7e0b60f309493b876468c0..af2f873f5ae78326c16a4af9328de202
                  if (this.entity instanceof AbstractArrow) {
                      packet = this.createMovePacket(position, yRotn, xRotn, true, true);
                  } else {
-@@ -192,6 +200,7 @@ public class ServerEntity {
+@@ -195,6 +203,7 @@ public class ServerEntity {
                      boolean shouldSendPosition = positionChanged || this.tickCount % 60 == 0;
                      packet = this.createMovePacket(position, yRotn, xRotn, shouldSendPosition, shouldSendRotation);
                  }
@@ -48,7 +48,7 @@ index dd12c056d104f1380e7e0b60f309493b876468c0..af2f873f5ae78326c16a4af9328de202
  
                  if (this.entity.needsSync || this.trackDelta || this.entity instanceof LivingEntity livingEntity && livingEntity.isFallFlying()) {
                      Vec3 movement = this.entity.getDeltaMovement();
-@@ -229,7 +238,7 @@ public class ServerEntity {
+@@ -232,7 +241,7 @@ public class ServerEntity {
                      this.sendDirtyEntityData();
                  }
  

@@ -26,10 +26,10 @@ index 05baba9103362ce3bd840867695a76c323785180..d20b079ea60f5e803ff5bd2c450b35f3
          this.entity = input.readVarInt();
          this.slots = Lists.newArrayList();
 diff --git a/net/minecraft/server/level/ServerEntity.java b/net/minecraft/server/level/ServerEntity.java
-index e46f95b19da1c14f240ec6697f22b5e220e0a835..f53f37d600129db4f1affe127ada9132614ad0b5 100644
+index 48eaad3bf8093d921812a126a9414b23d1fd5bf8..c62fdd85bcda7c273373aa6a0d509b1703e15cf0 100644
 --- a/net/minecraft/server/level/ServerEntity.java
 +++ b/net/minecraft/server/level/ServerEntity.java
-@@ -381,19 +381,7 @@ public class ServerEntity {
+@@ -438,19 +438,7 @@ public class ServerEntity {
          }
  
          if (this.entity instanceof LivingEntity livingEntity) {
@@ -51,7 +51,7 @@ index e46f95b19da1c14f240ec6697f22b5e220e0a835..f53f37d600129db4f1affe127ada9132
  
          if (!this.entity.getPassengers().isEmpty()) {
 diff --git a/net/minecraft/world/entity/LivingEntity.java b/net/minecraft/world/entity/LivingEntity.java
-index a0d10e4c3f78128029125bae8e8e476208f28d42..12169fb9b4b989357bf6f88bf62db8e95a90dd90 100644
+index 0aabee33497faf8179bfa0f79a52e017ccd2eb5c..717b2c5dce613b584ae37e9310ca7f41b299e69f 100644
 --- a/net/minecraft/world/entity/LivingEntity.java
 +++ b/net/minecraft/world/entity/LivingEntity.java
 @@ -338,6 +338,11 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
@@ -66,7 +66,7 @@ index a0d10e4c3f78128029125bae8e8e476208f28d42..12169fb9b4b989357bf6f88bf62db8e9
      @Override
      public void kill(final ServerLevel level) {
          this.hurtServer(level, this.damageSources().genericKill(), Float.MAX_VALUE);
-@@ -3570,6 +3575,7 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
+@@ -3571,6 +3576,7 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
          if (changedItems != null) {
              this.handleHandSwap(changedItems);
              if (!changedItems.isEmpty()) {
@@ -74,7 +74,7 @@ index a0d10e4c3f78128029125bae8e8e476208f28d42..12169fb9b4b989357bf6f88bf62db8e9
                  this.handleEquipmentChanges(changedItems);
              }
          }
-@@ -3671,7 +3677,24 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
+@@ -3672,7 +3678,24 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
      }
  
      private void updatePlayersWithNewEquipment(final ServerLevel level, final List<Pair<EquipmentSlot, ItemStack>> itemsToSend) {
@@ -100,7 +100,7 @@ index a0d10e4c3f78128029125bae8e8e476208f28d42..12169fb9b4b989357bf6f88bf62db8e9
      }
  
      protected void tickHeadTurn(final float yBodyRotT) {
-@@ -5047,4 +5070,84 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
+@@ -5048,4 +5071,84 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
              return this.currentSwing != null;
          }
      }

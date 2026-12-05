@@ -5,10 +5,10 @@ Subject: [PATCH] Reduce loot spread
 
 
 diff --git a/net/minecraft/world/entity/LivingEntity.java b/net/minecraft/world/entity/LivingEntity.java
-index fdcc18fe11903a73a79b3405cb629d339777c0c8..b3b24c68e9765bf30dc866d21ff6201a0f3ae5f7 100644
+index 606a7c8cd2bb2c5b58fa169b58f4f4ec3fcdf1ee..da841a0882a970dbdd3d21ecab777b97fb621efa 100644
 --- a/net/minecraft/world/entity/LivingEntity.java
 +++ b/net/minecraft/world/entity/LivingEntity.java
-@@ -4258,7 +4258,7 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
+@@ -4259,7 +4259,7 @@ public abstract class LivingEntity extends Entity implements Attackable, Waypoin
          }
  
          if (randomly) {

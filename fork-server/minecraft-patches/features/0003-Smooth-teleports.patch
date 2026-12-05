@@ -18,7 +18,7 @@ index 45c927417d34ddd48c92116efd9b5777bfc52e35..2af09b9f4f3eb21656d5312213ad59c8
              if (io.papermc.paper.event.packet.PlayerChunkUnloadEvent.getHandlerList().getRegisteredListeners().length > 0) {
                  new io.papermc.paper.event.packet.PlayerChunkUnloadEvent(player.getBukkitEntity().getWorld().getChunkAt(new ChunkPos(chunkX, chunkZ).longKey()), player.getBukkitEntity()).callEvent();
 diff --git a/net/minecraft/server/level/ServerPlayer.java b/net/minecraft/server/level/ServerPlayer.java
-index 1137be30f125cb79f05f3e5c104cdf8cca979ff1..9de3eaae094e6461269acd860ff8e70e6d234da0 100644
+index 3858cc2c5a6af580696525b0d4d57afbd7c31daf..69222045fe000dfc2fa20689ed6bd968d1190981 100644
 --- a/net/minecraft/server/level/ServerPlayer.java
 +++ b/net/minecraft/server/level/ServerPlayer.java
 @@ -446,6 +446,7 @@ public class ServerPlayer extends Player implements ca.spottedleaf.moonrise.patc
@@ -29,7 +29,7 @@ index 1137be30f125cb79f05f3e5c104cdf8cca979ff1..9de3eaae094e6461269acd860ff8e70e
  
      // Paper start - rewrite chunk system
      private ca.spottedleaf.moonrise.patches.chunk_system.player.RegionizedPlayerChunkLoader.PlayerChunkLoaderData chunkLoader;
-@@ -1582,8 +1583,8 @@ public class ServerPlayer extends Player implements ca.spottedleaf.moonrise.patc
+@@ -1586,8 +1587,8 @@ public class ServerPlayer extends Player implements ca.spottedleaf.moonrise.patc
  
          this.isChangingDimension = true;
          LevelData levelData = newLevel.getLevelData();
@@ -41,7 +41,7 @@ index 1137be30f125cb79f05f3e5c104cdf8cca979ff1..9de3eaae094e6461269acd860ff8e70e
          PlayerList playerList = this.server.getPlayerList();
          playerList.sendPlayerPermissionLevel(this);
 diff --git a/net/minecraft/server/players/PlayerList.java b/net/minecraft/server/players/PlayerList.java
-index 62f57eb254321902692550d0a86c24292ef9e87d..b3ee1e1ff866353975d12723322d61a87f46f32c 100644
+index bc811d27938f08384066e7eb14015d7594dda552..1b325e6fa274929bbfbbb73ded9049f06ac9b10c 100644
 --- a/net/minecraft/server/players/PlayerList.java
 +++ b/net/minecraft/server/players/PlayerList.java
 @@ -644,7 +644,7 @@ public abstract class PlayerList {
