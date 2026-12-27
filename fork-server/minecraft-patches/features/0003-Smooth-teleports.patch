@@ -18,10 +18,10 @@ index 45c927417d34ddd48c92116efd9b5777bfc52e35..2af09b9f4f3eb21656d5312213ad59c8
              if (io.papermc.paper.event.packet.PlayerChunkUnloadEvent.getHandlerList().getRegisteredListeners().length > 0) {
                  new io.papermc.paper.event.packet.PlayerChunkUnloadEvent(player.getBukkitEntity().getWorld().getChunkAt(new ChunkPos(chunkX, chunkZ).longKey()), player.getBukkitEntity()).callEvent();
 diff --git a/net/minecraft/server/level/ServerPlayer.java b/net/minecraft/server/level/ServerPlayer.java
-index 3858cc2c5a6af580696525b0d4d57afbd7c31daf..69222045fe000dfc2fa20689ed6bd968d1190981 100644
+index ac106dd1c88ee701a4486717ea7a65afaab2e1c7..5b337e2080c047b3745e9368dd5a2e23b5cd3d38 100644
 --- a/net/minecraft/server/level/ServerPlayer.java
 +++ b/net/minecraft/server/level/ServerPlayer.java
-@@ -446,6 +446,7 @@ public class ServerPlayer extends Player implements ca.spottedleaf.moonrise.patc
+@@ -459,6 +459,7 @@ public class ServerPlayer extends Player implements ca.spottedleaf.moonrise.patc
      public boolean isRealPlayer; // Paper
      public com.destroystokyo.paper.event.entity.@Nullable PlayerNaturallySpawnCreaturesEvent playerNaturallySpawnedEvent; // Paper - PlayerNaturallySpawnCreaturesEvent
      public org.bukkit.event.player.PlayerQuitEvent.@Nullable QuitReason quitReason = null; // Paper - Add API for quit reason; there are a lot of changes to do if we change all methods leading to the event
@@ -29,7 +29,7 @@ index 3858cc2c5a6af580696525b0d4d57afbd7c31daf..69222045fe000dfc2fa20689ed6bd968
  
      // Paper start - rewrite chunk system
      private ca.spottedleaf.moonrise.patches.chunk_system.player.RegionizedPlayerChunkLoader.PlayerChunkLoaderData chunkLoader;
-@@ -1586,8 +1587,8 @@ public class ServerPlayer extends Player implements ca.spottedleaf.moonrise.patc
+@@ -1600,8 +1601,8 @@ public class ServerPlayer extends Player implements ca.spottedleaf.moonrise.patc
  
          this.isChangingDimension = true;
          LevelData levelData = newLevel.getLevelData();

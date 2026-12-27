@@ -5,10 +5,10 @@ Subject: [PATCH] Player AFK
 
 
 diff --git a/net/minecraft/server/level/ServerPlayer.java b/net/minecraft/server/level/ServerPlayer.java
-index 4ef237e7ac8aefbe39b81d37772a6f2b498ac94c..5b56d4fe11f1b31fd09f1b4c27037de85c9579f1 100644
+index 5b337e2080c047b3745e9368dd5a2e23b5cd3d38..7d100cbea19a91af4ac721ea7b21ed91a36cd4f1 100644
 --- a/net/minecraft/server/level/ServerPlayer.java
 +++ b/net/minecraft/server/level/ServerPlayer.java
-@@ -447,6 +447,7 @@ public class ServerPlayer extends Player implements ca.spottedleaf.moonrise.patc
+@@ -460,6 +460,7 @@ public class ServerPlayer extends Player implements ca.spottedleaf.moonrise.patc
      public com.destroystokyo.paper.event.entity.@Nullable PlayerNaturallySpawnCreaturesEvent playerNaturallySpawnedEvent; // Paper - PlayerNaturallySpawnCreaturesEvent
      public org.bukkit.event.player.PlayerQuitEvent.@Nullable QuitReason quitReason = null; // Paper - Add API for quit reason; there are a lot of changes to do if we change all methods leading to the event
      public boolean smoothWorldTeleport = false; // Slice

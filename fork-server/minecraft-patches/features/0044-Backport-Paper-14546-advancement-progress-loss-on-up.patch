@@ -1,0 +1,37 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: cryptite <cryptite@gmail.com>
+Date: Mon, 14 Dec 2026 07:24:30 -0600
+Subject: [PATCH] Backport Paper #14546 advancement progress loss on
+ updateResources
+
+
+diff --git a/net/minecraft/server/MinecraftServer.java b/net/minecraft/server/MinecraftServer.java
+index aef95764e10e681ab3c4d4e7583ab74dde08568d..376fcbee1c53542c5f5e7c2539c20b7505b11148 100644
+--- a/net/minecraft/server/MinecraftServer.java
++++ b/net/minecraft/server/MinecraftServer.java
+@@ -2365,12 +2365,7 @@ public abstract class MinecraftServer extends ReentrantBlockableEventLoop<TickTa
+                 this.resources.managers.updateComponentsAndStaticRegistryTags();
+                 this.resources.managers.getRecipeManager().finalizeRecipeLoading(this.worldData.enabledFeatures());
+                 if (Thread.currentThread() != this.serverThread) return; // Paper
+-                // Paper start - we don't need to save everything, just advancements
+-                // this.getPlayerList().saveAll();
+-                for (final ServerPlayer player : this.getPlayerList().getPlayers()) {
+-                    player.getAdvancements().save();
+-                }
+-                // Paper end - we don't need to save everything, just advancements
++                // this.getPlayerList().saveAll() // Paper - we don't need to save everything: only the advancements need to be saved before the reload, and reloadResources() now saves them when it reloads the advancements // Slice - backport Paper #14546
+                 this.getPlayerList().reloadResources();
+                 this.functionManager.replaceLibrary(this.resources.managers.getFunctionLibrary());
+                 this.structureTemplateManager.onResourceManagerReload(this.resources.resourceManager);
+diff --git a/net/minecraft/server/players/PlayerList.java b/net/minecraft/server/players/PlayerList.java
+index 0f545a10310c5169df80ee42ef50822f911ac40a..584502baf906f198033f2f4ca75f5f318f367800 100644
+--- a/net/minecraft/server/players/PlayerList.java
++++ b/net/minecraft/server/players/PlayerList.java
+@@ -1274,6 +1274,7 @@ public abstract class PlayerList {
+         //     playerAdvancements.reload(this.server.getAdvancements());
+         // }
+         for (ServerPlayer player : this.players) {
++            player.getAdvancements().save(); // Paper - save before reloading, so progress gained since the last save is not lost // Slice - backport Paper #14546
+             player.getAdvancements().reload(this.server.getAdvancements());
+             player.getAdvancements().flushDirty(player, false); // CraftBukkit - trigger immediate flush of advancements
+         }

@@ -5,10 +5,10 @@ Subject: [PATCH] Add MapEvents
 
 
 diff --git a/io/papermc/paper/world/MapDataCache.java b/io/papermc/paper/world/MapDataCache.java
-index e721bae44bc871eea9a154c8d7427fd9d6f9bccc..b6fdf267094da21957f2594a89f078f073f35f20 100644
+index 513c39c82909a1ca8ec23b4d2a8d10ae8e083b5b..c19506f1ea53793afc9b1741f6642ad20fb3f100 100644
 --- a/io/papermc/paper/world/MapDataCache.java
 +++ b/io/papermc/paper/world/MapDataCache.java
-@@ -58,6 +58,11 @@ public final class MapDataCache {
+@@ -59,6 +59,11 @@ public final class MapDataCache {
      public @Nullable MapItemSavedData get(final MapId id) {
          while (true) {
              final LoadedMap map = this.getOrLoad(id);
@@ -20,7 +20,7 @@ index e721bae44bc871eea9a154c8d7427fd9d6f9bccc..b6fdf267094da21957f2594a89f078f0
              map.awaitInitialized();
              if (map.markUsed()) {
                  return map.data;
-@@ -99,7 +104,7 @@ public final class MapDataCache {
+@@ -100,7 +105,7 @@ public final class MapDataCache {
          }
      }
  
@@ -29,7 +29,7 @@ index e721bae44bc871eea9a154c8d7427fd9d6f9bccc..b6fdf267094da21957f2594a89f078f0
          final LoadedMap existing = this.loaded.get(id.id());
          if (existing != null) {
              return existing;
-@@ -113,7 +118,19 @@ public final class MapDataCache {
+@@ -114,7 +119,19 @@ public final class MapDataCache {
                  return new LoadedMap(stillReferenced);
              }
              readFromDisk[0] = true;
@@ -50,7 +50,7 @@ index e721bae44bc871eea9a154c8d7427fd9d6f9bccc..b6fdf267094da21957f2594a89f078f0
              if (read.data != null) {
                  read.initialization = new Initialization(Thread.currentThread(), new Notifier(true));
              }
-@@ -121,7 +138,7 @@ public final class MapDataCache {
+@@ -122,7 +139,7 @@ public final class MapDataCache {
          });
  
          // Called outside of the table lock, getting the map from a listener finds the loaded map

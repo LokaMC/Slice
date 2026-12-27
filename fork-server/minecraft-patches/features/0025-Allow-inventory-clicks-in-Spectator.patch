@@ -5,10 +5,10 @@ Subject: [PATCH] Allow inventory clicks in Spectator
 
 
 diff --git a/net/minecraft/server/network/ServerGamePacketListenerImpl.java b/net/minecraft/server/network/ServerGamePacketListenerImpl.java
-index 78e1d46b92eefa0820af00eb60a4ea2715c48e6a..e3ba4953f015777e9f5e5564bf2aab8650521c22 100644
+index 96762514903a3266675ec75e455dd7d34b67a650..4e4674d0bd10734aefaed11bdd62dfc77fa1534a 100644
 --- a/net/minecraft/server/network/ServerGamePacketListenerImpl.java
 +++ b/net/minecraft/server/network/ServerGamePacketListenerImpl.java
-@@ -3126,7 +3126,7 @@ public class ServerGamePacketListenerImpl
+@@ -3131,7 +3131,7 @@ public class ServerGamePacketListenerImpl
          if (this.player.isImmobile()) return; // CraftBukkit
          this.player.resetLastActionTime();
          if (this.player.containerMenu.containerId == packet.containerId() && this.player.containerMenu.stillValid(this.player)) { // CraftBukkit

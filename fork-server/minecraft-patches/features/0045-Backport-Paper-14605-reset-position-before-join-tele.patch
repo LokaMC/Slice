@@ -1,0 +1,34 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: cryptite <cryptite@gmail.com>
+Date: Sun, 27 Dec 2026 07:49:40 -0600
+Subject: [PATCH] Backport Paper #14605 reset position before join teleport ack
+
+
+diff --git a/net/minecraft/server/network/ServerGamePacketListenerImpl.java b/net/minecraft/server/network/ServerGamePacketListenerImpl.java
+index a72f6e75c5c7f849673bb667e975d43713c1512e..aad583190ac0395e24eff64975b034731818e740 100644
+--- a/net/minecraft/server/network/ServerGamePacketListenerImpl.java
++++ b/net/minecraft/server/network/ServerGamePacketListenerImpl.java
+@@ -813,6 +813,11 @@ public class ServerGamePacketListenerImpl
+             this.lastGoodZ = this.awaitingPositionFromClient.z;
+             this.player.hasChangedDimension();
+             this.awaitingPositionFromClient = null;
++            // Paper start - match handleMovePlayer initial tick guard // Slice - backport Paper #14605
++            if (this.tickCount == 0) {
++                this.resetPosition();
++            }
++            // Paper end - match handleMovePlayer initial tick guard
+             this.handlePlayerPositionChange(packet.x(), packet.y(), packet.z(), packet.yRot(), packet.xRot(), false, false);
+         }
+     }
+diff --git a/net/minecraft/server/players/PlayerList.java b/net/minecraft/server/players/PlayerList.java
+index 584502baf906f198033f2f4ca75f5f318f367800..1feb3f1391b05baf622ac422d8d890de1108b7eb 100644
+--- a/net/minecraft/server/players/PlayerList.java
++++ b/net/minecraft/server/players/PlayerList.java
+@@ -308,6 +308,7 @@ public abstract class PlayerList {
+         // Paper - move loading pearls / parent vehicle up
+         player.initInventoryMenu();
+         this.server.notificationManager().playerJoined(player);
++        playerConnection.resetPosition(); // Paper - ensure initial position is set before client can acknowledge join teleport // Slice - backport Paper #14605
+         playerConnection.resumeFlushing();
+         // Paper start - Configurable player collision; Add to collideRule team if needed
+         final net.minecraft.world.scores.Scoreboard scoreboard = this.getServer().getLevel(Level.OVERWORLD).getScoreboard();

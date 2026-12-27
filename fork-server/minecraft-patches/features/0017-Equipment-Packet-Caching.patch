@@ -26,10 +26,10 @@ index 05baba9103362ce3bd840867695a76c323785180..d20b079ea60f5e803ff5bd2c450b35f3
          this.entity = input.readVarInt();
          this.slots = Lists.newArrayList();
 diff --git a/net/minecraft/server/level/ServerEntity.java b/net/minecraft/server/level/ServerEntity.java
-index 48eaad3bf8093d921812a126a9414b23d1fd5bf8..c62fdd85bcda7c273373aa6a0d509b1703e15cf0 100644
+index a2317244b127d3f450cb7fd70c0f1ac9029c4e8e..7dbf1da764f54598fe16b60ee3eab7eb61e2c80a 100644
 --- a/net/minecraft/server/level/ServerEntity.java
 +++ b/net/minecraft/server/level/ServerEntity.java
-@@ -438,19 +438,7 @@ public class ServerEntity {
+@@ -435,19 +435,7 @@ public class ServerEntity {
          }
  
          if (this.entity instanceof LivingEntity livingEntity) {

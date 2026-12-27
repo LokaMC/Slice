@@ -5,7 +5,7 @@ Subject: [PATCH] Add Player.getLastPing
 
 
 diff --git a/net/minecraft/server/network/ServerCommonPacketListenerImpl.java b/net/minecraft/server/network/ServerCommonPacketListenerImpl.java
-index 5dbb2849f32ac3418f8fdf76c04022d7e9dc165b..7dc80511b9da9d881bcfe6dd3b090c55669643c7 100644
+index 7647a7206d67ac5828feede4e18486598ebe35c0..59e13e3c4ef406db7e3ddb27780d31d56e6fa1ce 100644
 --- a/net/minecraft/server/network/ServerCommonPacketListenerImpl.java
 +++ b/net/minecraft/server/network/ServerCommonPacketListenerImpl.java
 @@ -45,6 +45,7 @@ public abstract class ServerCommonPacketListenerImpl implements ServerCommonPack
@@ -24,7 +24,7 @@ index 5dbb2849f32ac3418f8fdf76c04022d7e9dc165b..7dc80511b9da9d881bcfe6dd3b090c55
          this.transferred = cookie.transferred();
          // Paper start
          this.clientBrand = cookie.clientBrand();
-@@ -113,6 +115,7 @@ public abstract class ServerCommonPacketListenerImpl implements ServerCommonPack
+@@ -120,6 +122,7 @@ public abstract class ServerCommonPacketListenerImpl implements ServerCommonPack
              this.keepAlive.pingCalculator5s.update(response);
  
              this.latency = this.keepAlive.pingCalculator5s.getAvgLatencyMS();
@@ -32,7 +32,7 @@ index 5dbb2849f32ac3418f8fdf76c04022d7e9dc165b..7dc80511b9da9d881bcfe6dd3b090c55
              return;
          }
  
-@@ -446,6 +449,8 @@ public abstract class ServerCommonPacketListenerImpl implements ServerCommonPack
+@@ -453,6 +456,8 @@ public abstract class ServerCommonPacketListenerImpl implements ServerCommonPack
          return this.latency;
      }
  

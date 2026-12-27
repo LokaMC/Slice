@@ -17,10 +17,10 @@ index 3c1d3c873e857a16ed33dcd77ab937017256776c..429bb5e5f36dd65927623811c06552ca
          this.broadcastAll(ClientboundSetPlayerTeamPacket.createAddOrModifyPacket(team, false)); // CraftBukkit
          this.updateTeamWaypoints(team);
 diff --git a/net/minecraft/world/entity/player/Player.java b/net/minecraft/world/entity/player/Player.java
-index 6e5fcc793a3fe8cece95bd750bb81fd4dbc37409..d31d89ad32a1996b0b97560cc24f6d4aea80e8cb 100644
+index 32b4b55c8b1263da3eaf2975c4fd3b97396e397d..7211095bbdf4d58168c2c8eab4b572d5c77ccef3 100644
 --- a/net/minecraft/world/entity/player/Player.java
 +++ b/net/minecraft/world/entity/player/Player.java
-@@ -1811,6 +1811,7 @@ public abstract class Player extends Avatar implements ContainerUser {
+@@ -1820,6 +1820,7 @@ public abstract class Player extends Avatar implements ContainerUser {
  
      @Override
      protected Entity.MovementEmission getMovementEmission() {

@@ -83,6 +83,6 @@ subprojects {
 tasks.register<Copy>("copyJar") {
     doNotTrackState("Copies into a live server directory with locked files")
     dependsOn(":fork-server:createBundlerJar")
-    from("fork-server/build/libs/fork-bundler-26.2-R0.1-SNAPSHOT.jar")
-    into("C:/Loka/pts262/")
+    from("fork-server/build/libs/fork-bundler-26.3-R0.1-SNAPSHOT.jar")
+    into("C:/Loka/pts263/")
 }

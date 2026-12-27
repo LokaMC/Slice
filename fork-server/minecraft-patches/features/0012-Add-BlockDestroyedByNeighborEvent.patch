@@ -25,7 +25,7 @@ index 81487e9840845de76f58e83cc57b173b5945bab4..1623dcbb933f1905f4b2d0dc291c1406
              org.bukkit.craftbukkit.event.CraftEventFactory.handleBlockDropItemEvent(bblock, bState, this.player, itemsToDrop); // Paper - capture all item additions to the world
          }
 diff --git a/net/minecraft/world/item/ItemStack.java b/net/minecraft/world/item/ItemStack.java
-index 00861318771cd184c9f75a9a036deee9ec2ba310..d4f3cd1e232b8c183543ddf64bcbc4d8876cc750 100644
+index 00e76e19b15d26164c5f16203c56654666337ed2..c77ce5f83c614cb84e648d8a5dc2813a72e23f3c 100644
 --- a/net/minecraft/world/item/ItemStack.java
 +++ b/net/minecraft/world/item/ItemStack.java
 @@ -381,6 +381,7 @@ public final class ItemStack implements DataComponentHolder, ItemInstance {
@@ -37,7 +37,7 @@ index 00861318771cd184c9f75a9a036deee9ec2ba310..d4f3cd1e232b8c183543ddf64bcbc4d8
  
              if (!(usedItem instanceof BucketItem)) {
 diff --git a/net/minecraft/world/level/Level.java b/net/minecraft/world/level/Level.java
-index ab49bb83b51a3ac210f4c51ec48c11036912149e..1ef8dfdee205e21b12febec2d3f32a562b5a860a 100644
+index e5993a8df9efea1f1ace9fa6278e102254ab4fa9..eac5520bff567f96a2f82294256f64c1defcded5 100644
 --- a/net/minecraft/world/level/Level.java
 +++ b/net/minecraft/world/level/Level.java
 @@ -174,6 +174,28 @@ public abstract class Level implements LevelAccessor, AutoCloseable, ca.spottedl
@@ -69,7 +69,7 @@ index ab49bb83b51a3ac210f4c51ec48c11036912149e..1ef8dfdee205e21b12febec2d3f32a56
      public CraftWorld getWorld() {
          return this.world;
      }
-@@ -1202,6 +1224,17 @@ public abstract class Level implements LevelAccessor, AutoCloseable, ca.spottedl
+@@ -1207,6 +1229,17 @@ public abstract class Level implements LevelAccessor, AutoCloseable, ca.spottedl
              return false;
          }
  
@@ -87,7 +87,7 @@ index ab49bb83b51a3ac210f4c51ec48c11036912149e..1ef8dfdee205e21b12febec2d3f32a56
          // Paper start - BlockDestroyEvent; while the above removeBlock method looks very similar
          // they are NOT used with same intent and the above should not fire this event. The above method is more of a BlockSetToAirEvent,
          // it doesn't imply destruction of a block that plays a sound effect / drops an item.
-@@ -1703,6 +1736,7 @@ public abstract class Level implements LevelAccessor, AutoCloseable, ca.spottedl
+@@ -1708,6 +1741,7 @@ public abstract class Level implements LevelAccessor, AutoCloseable, ca.spottedl
                  this.capturedBlockEntities.put(pos.immutable(), blockEntity);
                  return;
              }

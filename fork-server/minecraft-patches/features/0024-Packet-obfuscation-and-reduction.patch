@@ -160,7 +160,7 @@ index bdb4f9f5052fa5c919783b9cbe744c4c55cf9cae..558a4e6f329c8d2a320c82681765de31
  
      public record DataValue<T>(int id, EntityDataSerializer<T> serializer, T value) {
 diff --git a/net/minecraft/server/level/ServerEntity.java b/net/minecraft/server/level/ServerEntity.java
-index c62fdd85bcda7c273373aa6a0d509b1703e15cf0..bfc33c490c93680a7a1fffc9b560ebb39b47da09 100644
+index 7dbf1da764f54598fe16b60ee3eab7eb61e2c80a..10b399ce2283f7e2fa9ec8237ec87f45ee243dc0 100644
 --- a/net/minecraft/server/level/ServerEntity.java
 +++ b/net/minecraft/server/level/ServerEntity.java
 @@ -76,6 +76,7 @@ public class ServerEntity {
@@ -182,7 +182,7 @@ index c62fdd85bcda7c273373aa6a0d509b1703e15cf0..bfc33c490c93680a7a1fffc9b560ebb3
      }
  
      // Paper start - fix desync when a player is added to the tracker
-@@ -421,20 +424,31 @@ public class ServerEntity {
+@@ -418,20 +421,31 @@ public class ServerEntity {
  
          Packet<ClientGamePacketListener> packet = this.entity.getAddEntityPacket(this);
          broadcast.accept(packet);
@@ -224,7 +224,7 @@ index c62fdd85bcda7c273373aa6a0d509b1703e15cf0..bfc33c490c93680a7a1fffc9b560ebb3
          }
  
          if (this.entity instanceof LivingEntity livingEntity) {
-@@ -474,23 +488,58 @@ public class ServerEntity {
+@@ -471,23 +485,58 @@ public class ServerEntity {
          return Mth.unpackDegrees(this.lastSentYHeadRot);
      }
  
@@ -406,10 +406,10 @@ index 68bad6752bd313ca3ebde7fd4e3b2c46c5dee3ef..96f45d1e1fb09e9f794ab0bcae5ea8ef
  
      public @Nullable AttributeInstance getInstance(final Holder<Attribute> attribute) {
 diff --git a/net/minecraft/world/entity/player/Player.java b/net/minecraft/world/entity/player/Player.java
-index 76671886dd73c1aab94e32240a94cc72db6675a9..6e5fcc793a3fe8cece95bd750bb81fd4dbc37409 100644
+index a978ddf7cd45466dde18c6a049cf27211afa301b..32b4b55c8b1263da3eaf2975c4fd3b97396e397d 100644
 --- a/net/minecraft/world/entity/player/Player.java
 +++ b/net/minecraft/world/entity/player/Player.java
-@@ -581,7 +581,7 @@ public abstract class Player extends Avatar implements ContainerUser {
+@@ -590,7 +590,7 @@ public abstract class Player extends Avatar implements ContainerUser {
  
      public void increaseScore(final int amount) {
          int score = this.getScore();
