@@ -6,10 +6,10 @@ Subject: [PATCH] Stagger world autosave
 Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>
 
 diff --git a/src/main/java/org/bukkit/craftbukkit/CraftWorld.java b/src/main/java/org/bukkit/craftbukkit/CraftWorld.java
-index 029a2cba7b9276abc4b81db19f210114c04674b5..0124803fb86bdd9a64907f5d13b0634142b33658 100644
+index 78117a0ad67c32638ff30b0fd9a9da3781ccc427..f8188db742348e4f4f404e387539a5f1b689bfdb 100644
 --- a/src/main/java/org/bukkit/craftbukkit/CraftWorld.java
 +++ b/src/main/java/org/bukkit/craftbukkit/CraftWorld.java
-@@ -1194,6 +1194,18 @@ public class CraftWorld extends CraftRegionAccessor implements World {
+@@ -1237,6 +1237,18 @@ public class CraftWorld extends CraftRegionAccessor implements World {
      }
      // Slice end
  

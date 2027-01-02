@@ -5,10 +5,10 @@ Subject: [PATCH] Force equipment update before piercing weapon attack
 
 
 diff --git a/net/minecraft/server/network/ServerGamePacketListenerImpl.java b/net/minecraft/server/network/ServerGamePacketListenerImpl.java
-index 4e4674d0bd10734aefaed11bdd62dfc77fa1534a..a72f6e75c5c7f849673bb667e975d43713c1512e 100644
+index c7f16440dffe2de75d82ed686cc543cad0451c81..ded3fa3bd4175e2136d6d6a5c4f4fa02ad1be6c9 100644
 --- a/net/minecraft/server/network/ServerGamePacketListenerImpl.java
 +++ b/net/minecraft/server/network/ServerGamePacketListenerImpl.java
-@@ -2018,6 +2018,7 @@ public class ServerGamePacketListenerImpl
+@@ -2019,6 +2019,7 @@ public class ServerGamePacketListenerImpl
  
                          PiercingWeapon piercingWeapon = itemInHand.get(DataComponents.PIERCING_WEAPON);
                          if (piercingWeapon != null) {

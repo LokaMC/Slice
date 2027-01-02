@@ -5,10 +5,10 @@ Subject: [PATCH] Add Vanish, settable inv locations
 
 
 diff --git a/src/main/java/org/bukkit/craftbukkit/entity/CraftEntity.java b/src/main/java/org/bukkit/craftbukkit/entity/CraftEntity.java
-index af1d1384ce77f2b3b754b86ed36623afb13fbd9d..b1d6799f260103f4e745dde8ad7106d114931bba 100644
+index 3d2f0593f817eb642be685eb06164f26fe0bae4f..8d7ca10b1015b3b7775b0478959e76eece118817 100644
 --- a/src/main/java/org/bukkit/craftbukkit/entity/CraftEntity.java
 +++ b/src/main/java/org/bukkit/craftbukkit/entity/CraftEntity.java
-@@ -1460,4 +1460,16 @@ public abstract class CraftEntity implements org.bukkit.entity.Entity {
+@@ -1472,4 +1472,16 @@ public abstract class CraftEntity implements org.bukkit.entity.Entity {
          this.entity.saveable = saveable;
      }
      // Slice end

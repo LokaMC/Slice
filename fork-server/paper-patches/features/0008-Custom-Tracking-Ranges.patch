@@ -5,10 +5,10 @@ Subject: [PATCH] Custom Tracking Ranges
 
 
 diff --git a/src/main/java/org/bukkit/craftbukkit/entity/CraftEntity.java b/src/main/java/org/bukkit/craftbukkit/entity/CraftEntity.java
-index b1d6799f260103f4e745dde8ad7106d114931bba..b7a17d345365919a1537673eea0b28f4677f2c43 100644
+index 8d7ca10b1015b3b7775b0478959e76eece118817..6aaa7a012a29cfc0b908a6855cbb0fd1121dfdb0 100644
 --- a/src/main/java/org/bukkit/craftbukkit/entity/CraftEntity.java
 +++ b/src/main/java/org/bukkit/craftbukkit/entity/CraftEntity.java
-@@ -1472,4 +1472,16 @@ public abstract class CraftEntity implements org.bukkit.entity.Entity {
+@@ -1484,4 +1484,16 @@ public abstract class CraftEntity implements org.bukkit.entity.Entity {
          this.entity.vanished = vanished;
      }
      // Slice end

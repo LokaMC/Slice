@@ -5,10 +5,10 @@ Subject: [PATCH] World.isShardedFightWorld
 
 
 diff --git a/src/main/java/org/bukkit/craftbukkit/CraftWorld.java b/src/main/java/org/bukkit/craftbukkit/CraftWorld.java
-index 2f1e21b09e052b624bc65771c31410a97619071f..029a2cba7b9276abc4b81db19f210114c04674b5 100644
+index 13b83ef7ab0d044c54563c5a5189b7600728a571..78117a0ad67c32638ff30b0fd9a9da3781ccc427 100644
 --- a/src/main/java/org/bukkit/craftbukkit/CraftWorld.java
 +++ b/src/main/java/org/bukkit/craftbukkit/CraftWorld.java
-@@ -1182,6 +1182,18 @@ public class CraftWorld extends CraftRegionAccessor implements World {
+@@ -1225,6 +1225,18 @@ public class CraftWorld extends CraftRegionAccessor implements World {
      }
      // Slice end
  

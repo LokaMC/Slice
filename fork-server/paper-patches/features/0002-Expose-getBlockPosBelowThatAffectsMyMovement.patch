@@ -5,10 +5,10 @@ Subject: [PATCH] Expose getBlockPosBelowThatAffectsMyMovement
 
 
 diff --git a/src/main/java/org/bukkit/craftbukkit/entity/CraftEntity.java b/src/main/java/org/bukkit/craftbukkit/entity/CraftEntity.java
-index 58fdb79adf624bc5a575e1ec296a9bd18c3d1801..0f31ba87a7e5ad8b778b68fe78f94d7f958b53f3 100644
+index 53d93ded4ce448d833861c10f6d4a7b9700f6b54..d71f0654aeb0f5cad9aee2a769ce63ac5fc890ac 100644
 --- a/src/main/java/org/bukkit/craftbukkit/entity/CraftEntity.java
 +++ b/src/main/java/org/bukkit/craftbukkit/entity/CraftEntity.java
-@@ -1441,4 +1441,11 @@ public abstract class CraftEntity implements org.bukkit.entity.Entity {
+@@ -1453,4 +1453,11 @@ public abstract class CraftEntity implements org.bukkit.entity.Entity {
              .removeIf(entry -> entry.getKey().namespace().equals(nameSpaced.namespace()));
      }
  

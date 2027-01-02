@@ -22,10 +22,10 @@ index 7e85bb58b8a5de17fdab9ad3c574f2f80952e1ca..4deb435b04219972b6d6091b730d128c
          this.lastChunkZ = toZ;
          this.distance = newViewDistance;
 diff --git a/src/main/java/org/bukkit/craftbukkit/entity/CraftEntity.java b/src/main/java/org/bukkit/craftbukkit/entity/CraftEntity.java
-index 490bcd8915fef2aaddb8d412828b9c7e0bcc59cc..2d5acc8ce47f2a4a10d93b90436295990044d4cd 100644
+index 1b9a861e7c4aac9ebc5fd25ee60b90e3ba99f100..7c4e126e021dc53a573fd0cf0bc0f15d97d67ac8 100644
 --- a/src/main/java/org/bukkit/craftbukkit/entity/CraftEntity.java
 +++ b/src/main/java/org/bukkit/craftbukkit/entity/CraftEntity.java
-@@ -1497,13 +1497,88 @@ public abstract class CraftEntity implements org.bukkit.entity.Entity {
+@@ -1509,13 +1509,88 @@ public abstract class CraftEntity implements org.bukkit.entity.Entity {
      }
      // Slice end
  

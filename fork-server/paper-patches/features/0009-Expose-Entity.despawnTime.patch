@@ -5,10 +5,10 @@ Subject: [PATCH] Expose Entity.despawnTime
 
 
 diff --git a/src/main/java/org/bukkit/craftbukkit/entity/CraftEntity.java b/src/main/java/org/bukkit/craftbukkit/entity/CraftEntity.java
-index b7a17d345365919a1537673eea0b28f4677f2c43..84bbc0f9d3b02a1b893a905889c398172fe5785c 100644
+index 6aaa7a012a29cfc0b908a6855cbb0fd1121dfdb0..b4ae932bf34ee96971b967461c2d0bc0d7b2735f 100644
 --- a/src/main/java/org/bukkit/craftbukkit/entity/CraftEntity.java
 +++ b/src/main/java/org/bukkit/craftbukkit/entity/CraftEntity.java
-@@ -1484,4 +1484,16 @@ public abstract class CraftEntity implements org.bukkit.entity.Entity {
+@@ -1496,4 +1496,16 @@ public abstract class CraftEntity implements org.bukkit.entity.Entity {
          this.entity.trackingRange = range;
      }
      // Slice end
